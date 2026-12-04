@@ -28,10 +28,16 @@ local deleteCountStr = ""
 local statusStr = ""
 local sellItems = {}
 local deleteItems = {}
+local disenchantCountStr = "0"
+local disenchantItems = {}
 local protectionEnabled = false
 
 local function updateStatus()
-    totalCount, sellValue, sellCount, deleteCount, sellItems, deleteItems = Vendor.GetEvaluationStatus()
+    local _, disenchantCount
+    totalCount, sellValue, sellCount, deleteCount, sellItems, deleteItems, _, disenchantCount, disenchantItems = Vendor.GetEvaluationStatus()
+    disenchantCount = disenchantCount or 0
+    disenchantItems = disenchantItems or {}
+    disenchantCountStr = tostring(disenchantCount)
     totalCountStr = tostring(totalCount)
     sellCountStr = tostring(sellCount)
     deleteCountStr = tostring(deleteCount)
@@ -97,6 +103,9 @@ local plugin_definition = {
         self:AddLine(" ")
         self:AddDoubleLine(L.LDB_BUTTON_TOOLTIP_TODESTROY, deleteCountStr)
         self:AddLine("    "..table.concat(deleteItems, "\n    "))
+        self:AddLine(" ")
+        self:AddDoubleLine(L.LDB_BUTTON_TOOLTIP_TODISENCHANT, disenchantCountStr)
+        self:AddLine("    "..table.concat(disenchantItems, "\n    "))
 
         -- Add protection state if protection feature exists
         if Addon:IsFeatureEnabled("ItemProtection") then

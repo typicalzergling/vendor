@@ -45,6 +45,7 @@ systems\extensionmanager\extensionmanager.xml
 features\tooltip\tooltip_classic.lua
 features\merchant\merchant.xml
 features\destroy\destroy.xml
+features\disenchant\disenchant.xml
 features\import\import.xml
 features\ui_rules\rules.xml
 features\ui_lists\lists.xml

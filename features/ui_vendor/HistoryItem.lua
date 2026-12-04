@@ -25,6 +25,8 @@ function HistoryItem:OnEnter()
     local actionText = locale.OPTIONS_AUDIT_TT_SOLD
     if (model.Action == ActionType.DESTROY) then
         actionText = locale.OPTIONS_AUDIT_TT_DESTROYED
+    elseif (model.Action == ActionType.DISENCHANT) then
+        actionText = locale.OPTIONS_AUDIT_TT_DISENCHANTED
     end
 
     GameTooltip:SetOwner(self, "ANCHOR_NONE")
@@ -66,6 +68,9 @@ function HistoryItem:OnModelChange(model)
     elseif (model.Action == ActionType.DESTROY) then
         type:SetText("D")
         type:SetTextColor(RED_FONT_COLOR:GetRGBA())
+    elseif (model.Action == ActionType.DISENCHANT) then
+        type:SetText("E")
+        type:SetTextColor(Addon.RARE_BLUE_COLOR:GetRGBA())
     else
         type:SetText(nil)
     end

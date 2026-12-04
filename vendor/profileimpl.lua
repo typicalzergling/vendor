@@ -12,9 +12,11 @@ local DESTROY_RULES ="destroy";
 local PROFILE_KEEP_LIST = "list:keep";
 local PROFILE_SELL_LIST = "list:sell";
 local PROFILE_DESTROY_LIST = "list:destroy";
+local PROFILE_DISENCHANT_LIST = "list:disenchant";
 local PROFILE_SELL_RULES = "rules:sell";
 local PROFILE_KEEP_RULES = "rules:keep";
 local PROFILE_DESTROY_RULES = "rules:destroy";
+local PROFILE_DISENCHANT_RULES = "rules:disenchant";
 local PROFILE_HIDDEN_RULES = "rules:hidden"
 local PROFILE_VERSION = "profile:version";
 local CURRENT_VERSION = 2;
@@ -35,6 +37,8 @@ local function RuleTypeToRuleKey(ruleType)
 		return PROFILE_KEEP_RULES;
 	elseif (ruleType == RuleType.DESTROY) then
 		return PROFILE_DESTROY_RULES;
+	elseif (ruleType == RuleType.DISENCHANT) then
+		return PROFILE_DISENCHANT_RULES;
 	elseif (ruleType == RuleType.HIDDEN) then
 		return PROFILE_HIDDEN_RULES
 	end
@@ -83,6 +87,8 @@ local function ListTypeToKey(listType)
 		return PROFILE_KEEP_LIST;
 	elseif (listType == ListType.DESTROY) then
 		return PROFILE_DESTROY_LIST;
+	elseif (listType == ListType.DISENCHANT) then
+		return PROFILE_DISENCHANT_LIST;
 	end 
 
 	return nil;
@@ -225,6 +231,7 @@ function Addon:OnInitializeProfile(profile)
 
 	-- Lists start empty
 	profile:SetValue(PROFILE_DESTROY_LIST, {});
+	profile:SetValue(PROFILE_DISENCHANT_LIST, {});
 	profile:SetValue(PROFILE_KEEP_LIST, {});
 	profile:SetValue(PROFILE_SELL_LIST, {});
 
@@ -232,6 +239,7 @@ function Addon:OnInitializeProfile(profile)
 	profile:SetValue(PROFILE_KEEP_RULES, Addon.DefaultConfig.Rules.keep or {});
 	profile:SetValue(PROFILE_SELL_RULES, Addon.DefaultConfig.Rules.sell or {});
 	profile:SetValue(PROFILE_DESTROY_RULES, Addon.DefaultConfig.Rules.destroy or {});
+	profile:SetValue(PROFILE_DISENCHANT_RULES, Addon.DefaultConfig.Rules.disenchant or {});
 
 	-- Copy the default settings into the new profile.
 	Addon.TableForEach(Addon.DefaultConfig.Settings, 

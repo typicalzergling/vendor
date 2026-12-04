@@ -40,6 +40,18 @@ Returns true if the item is in the "Destroy" list.
 },
 
 {
+    Name = "IsDisenchantItem",
+    Documentation =
+[[
+Returns true if the item is in the "Disenchant" list.
+]],
+    Function = function()
+        local list = Lists:GetList(SystemListId.DISENCHANT)
+        return list:Contains(Id)
+    end
+},
+
+{
     Name = "IsImportantItem",
     Documentation =
 [[
@@ -62,6 +74,7 @@ Returns true if the item is in any of the provided lists by name. The name provi
 * keep - Same as IsNeverSellItem
 * sell - Same as IsAlwaysSellItem
 * destroy - Same as IsDestroyItem
+* disenchant - Same as IsDisenchantItem
 
 ## Examples:
 > IsInList("keep")
@@ -83,6 +96,8 @@ Returns true if the item is in any of the provided lists by name. The name provi
                 list = Lists:GetList(SystemListId.NEVER)
             elseif (lower == "destroy") then
                 list = Lists:GetList(SystemListId.DESTROY)
+            elseif (lower == "disenchant") then
+                list = Lists:GetList(SystemListId.DISENCHANT)
             else
                 local custom = Lists.customLists:Find(name)
                 if (custom) then

@@ -29,7 +29,7 @@ function HistoryTab:OnActivate()
     local filters = profile:GetValue(ENABLED_FILTERS)
     
     if (type(filters) ~= "table") then
-        filters = { sold = true, destroy = true }
+        filters = { sold = true, destroy = true, disenchant = true }
     end
 
     self.filters:SetSelected(filters)

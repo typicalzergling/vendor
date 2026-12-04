@@ -19,8 +19,10 @@ local RuleManager = Addon.RuleManager;
 local RULE_TYPE_LOCKED_KEEP = 1;     -- Items that will never be sold/destroyed.
 local RULE_TYPE_LOCKED_SELL = 2;     -- Enable sell list item exemptions to keep rules.
 local RULE_TYPE_LOCKED_DESTROY = 3;  -- Enable destroy list item exemptions to keep rules.
+local RULE_TYPE_LOCKED_DISENCHANT = 4;  -- Enable disenchant list item exemptions to keep rules.
 local RULE_TYPE_KEEP = 10;
 local RULE_TYPE_SELL = 1000;
+local RULE_TYPE_DISENCHANT = 1500;  -- After sell (so sellable matches win), before destroy.
 local RULE_TYPE_DESTROY = 2000;
 local RuleType = Addon.RuleType;
 
@@ -80,8 +82,10 @@ function RuleManager:Create()
     rulesEngine:CreateCategory(RULE_TYPE_LOCKED_KEEP, "<locked-keep>");
     rulesEngine:CreateCategory(RULE_TYPE_LOCKED_SELL, "<locked-sell>");
     rulesEngine:CreateCategory(RULE_TYPE_LOCKED_DESTROY, "<locked-destroy>");
+    rulesEngine:CreateCategory(RULE_TYPE_LOCKED_DISENCHANT, "<locked-disenchant>");
     rulesEngine:CreateCategory(RULE_TYPE_KEEP, RuleType.KEEP);
     rulesEngine:CreateCategory(RULE_TYPE_DESTROY, RuleType.DESTROY);
+    rulesEngine:CreateCategory(RULE_TYPE_DISENCHANT, RuleType.DISENCHANT);
     rulesEngine:CreateCategory(RULE_TYPE_SELL, RuleType.SELL);
     rulesEngine.OnRuleStatusChange:Add(
         function(what, categoryId, ruleId, message)
@@ -219,6 +223,8 @@ function RuleManager:Update()
             rulesEngine:AddRule(RULE_TYPE_LOCKED_KEEP, ruleDef);
         elseif (ruleDef.Type == RuleType.DESTROY) then
             rulesEngine:AddRule(RULE_TYPE_LOCKED_DESTROY, ruleDef);
+        elseif (ruleDef.Type == RuleType.DISENCHANT) then
+            rulesEngine:AddRule(RULE_TYPE_LOCKED_DISENCHANT, ruleDef);
         else
             assert(false, "An unknown rule type was encountered: " .. ruleDef.Type);
         end
@@ -229,6 +235,7 @@ function RuleManager:Update()
 
     -- Step 3: Apply delete rules
     self:ApplyConfig(RULE_TYPE_DESTROY, RuleType.DESTROY);
+    self:ApplyConfig(RULE_TYPE_DISENCHANT, RuleType.DISENCHANT);
 
     -- Step 4: Add the sell rules from our configuration
     self:ApplyConfig(RULE_TYPE_SELL, RuleType.SELL);
@@ -253,6 +260,8 @@ function RuleManager:Run(object, ...)
             return true, ruleId, name, RuleType.SELL;
         elseif ((categoryId == RULE_TYPE_DESTROY) or (categoryId == RULE_TYPE_LOCKED_DESTROY)) then
             return true, ruleId, name, RuleType.DESTROY;
+        elseif ((categoryId == RULE_TYPE_DISENCHANT) or (categoryId == RULE_TYPE_LOCKED_DISENCHANT)) then
+            return true, ruleId, name, RuleType.DISENCHANT;
         end
     end
 

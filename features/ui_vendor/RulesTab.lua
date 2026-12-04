@@ -28,6 +28,11 @@ function RulesTab:GetCategories()
 			Type = Addon.RuleType.DESTROY,
 			Text = "RULE_TYPE_DELETE_NAME",
 			Help = "RULE_TYPE_DELETE_DESCR",
+		},
+		{
+			Type = Addon.RuleType.DISENCHANT,
+			Text = "RULE_TYPE_DISENCHANT_NAME",
+			Help = "RULE_TYPE_DISENCHANT_DESCR",
 		}
 	}
 end

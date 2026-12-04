@@ -50,7 +50,8 @@ local function isValidRuleType(type)
     return not type or
         type == RuleType.SELL or
         type == RuleType.KEEP or
-        type == RuleType.DESTROY
+        type == RuleType.DESTROY or
+        type == RuleType.DISENCHANT
 end
 
 --[[

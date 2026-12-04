@@ -41,6 +41,7 @@ Addon.RuleType = {
     SELL = "Sell",
     KEEP = "Keep",
     DESTROY  = "Destroy",
+    DISENCHANT = "Disenchant",
     HIDDEN = "-Hidden-",
 }
 
@@ -49,12 +50,14 @@ Addon.ActionType = {
     NONE = 0,
     SELL = 1,
     DESTROY = 2,
+    DISENCHANT = 3,
 }
 
 Addon.ListType = {
     SELL = "sell",
     KEEP = "keep",
     DESTROY = "destroy",
+    DISENCHANT = "disenchant",
     CUSTOM = "custom",
     EXTENSION = "extension",
     STATIC = "static",
@@ -64,6 +67,7 @@ Addon.SystemListId = {
     NEVER = "system:never-sell",
     ALWAYS = "system:always-sell",
     DESTROY = "system:always-destroy",
+    DISENCHANT = "system:always-disenchant",
 }
 
 Addon.StaticListId = {
@@ -76,6 +80,8 @@ Addon.Events = {
     AUTO_SELL_ITEM = "auto-sell-item",
     DESTROY_START = "destroy-start",
     DESTROY_COMPLETE = "destroy-complete",
+    DISENCHANT_START = "disenchant-start",
+    DISENCHANT_COMPLETE = "disenchant-complete",
     PROFILE_CHANGED = "profile-changed",
     ITEMRESULT_REFRESH_START = "itemresult-refresh-start",
     ITEMRESULT_REFRESH_STOP = "itemresult-refresh-stop",

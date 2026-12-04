@@ -14,13 +14,15 @@ local function isValidListType(listType)
         (listType == ListType.EXTENSION) or
         (listType == ListType.SELL) or
         (listType == ListType.KEEP) or
-        (listType == ListType.DESTORY)
+        (listType == ListType.DESTROY) or
+        (listType == ListType.DISENCHANT)
 end
 
 local function isSystemListType(listType)
     return (listType == ListType.SELL) or
         (listType == ListType.KEEP) or
-        (listType == ListType.DESTROY)
+        (listType == ListType.DESTROY) or
+        (listType == ListType.DISENCHANT)
 end
 
 local function mapListIdToListType(listId) 
@@ -31,6 +33,8 @@ local function mapListIdToListType(listId)
         return ListType.KEEP
     elseif (listId == SystemListId.DESTROY) then
         return ListType.DESTROY
+    elseif (listId == SystemListId.DISENCHANT) then
+        return ListType.DISENCHANT
     end
 
     return nil
@@ -195,15 +199,10 @@ local SystemBlockList = {}
 
 function SystemBlockList:GetOthers()
     local lists = {}
-    if (self.listType == ListType.SELL) then
-        lists[ListType.KEEP] = getListFromProfile(ListType.KEEP)
-        lists[ListType.DESTROY] = getListFromProfile(ListType.DESTROY)
-    elseif (self.listType == ListType.KEEP) then
-        lists[ListType.SELL] = getListFromProfile(ListType.SELL)
-        lists[ListType.DESTROY] = getListFromProfile(ListType.DESTROY)
-    else
-        lists[ListType.SELL] = getListFromProfile(ListType.SELL)
-        lists[ListType.KEEP] = getListFromProfile(ListType.KEEP)
+    for _, ty in ipairs({ ListType.SELL, ListType.KEEP, ListType.DESTROY, ListType.DISENCHANT }) do
+        if (ty ~= self.listType) then
+            lists[ty] = getListFromProfile(ty)
+        end
     end
 
     return lists
@@ -237,6 +236,8 @@ end
         listId = SystemListId.SELL or SystemListId.ALWAYS
     elseif (listType == ListType.KEEP) then
         listId = SystemListId.KEEP or SystemListId.NEVER
+    elseif (listType == ListType.DISENCHANT) then
+        listId = SystemListId.DISENCHANT
     else
         listId = SystemListId.DESTROY
     end

@@ -24,6 +24,7 @@ function ListsTab:OnLoad()
     SYSTEM_ORDER = {
         [SystemListId.NEVER] = 1,
         [SystemListId.ALWAYS] = 100,
+        [SystemListId.DISENCHANT] = 500,
         [SystemListId.DESTROY] = 1000
     }
 

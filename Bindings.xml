@@ -15,6 +15,12 @@
         Vendor.AddTooltipItemToDestroyList()
     </Binding>
     <Binding
+        name="Vendor Toggle Add Item To Disenchant List"
+        category="Vendor Addon">
+        Vendor.AddTooltipItemToDisenchantList()
+    </Binding>
+    <Binding name="CLICK Vendor_DisenchantButton:LeftButton" category="Vendor Addon"/>
+    <Binding
         name="Vendor Destroy Next Item"
         category="Vendor Addon">
         Vendor.DestroyItems()

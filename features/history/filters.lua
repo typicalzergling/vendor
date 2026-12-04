@@ -5,6 +5,7 @@ local function debugp(...) Addon:Debug("historytab", ...) end
 Addon.Features.History.FILTER_CONSTANTS = {
     ACTION_SELL = ActionType.SELL,
     ACTION_DESTROY = ActionType.DESTROY,
+    ACTION_DISENCHANT = ActionType.DISENCHANT,
 
     POOR = 0,
     COMMON = 1,
@@ -35,6 +36,14 @@ Addon.Features.History.FILTERS = {
 		Description = "OPTIONS_AUDIT_FILTER_DESTROYED_DESC",
 		Script = function()
             return Action == ACTION_DESTROY
+        end
+	},
+	{
+		Id = "disenchant",
+		Name = "OPTIONS_AUDIT_FILTER_DISENCHANTED",
+		Description = "OPTIONS_AUDIT_FILTER_DISENCHANTED_DESC",
+		Script = function()
+            return Action == ACTION_DISENCHANT
         end
 	},
 	{

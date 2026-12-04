@@ -75,6 +75,7 @@ function Evaluation:EvaluateItem(item, ignoreCache)
     -- 0 = No action
     -- 1 = Item will be sold
     -- 2 = Item will be deleted
+    -- 3 = Item will be disenchanted
     local match = nil
     match, result.RuleID, result.Rule, result.RuleType = Addon.ruleManager:Run(item)
     if match then
@@ -91,6 +92,8 @@ function Evaluation:EvaluateItem(item, ignoreCache)
             end
         elseif Addon.RuleType.DESTROY == result.RuleType then
             result.Action = Addon.ActionType.DESTROY
+        elseif Addon.RuleType.DISENCHANT == result.RuleType then
+            result.Action = Addon.ActionType.DISENCHANT
         elseif Addon.RuleType.KEEP == result.RuleType then
             result.Action = Addon.ActionType.NONE
         else
