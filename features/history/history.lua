@@ -314,6 +314,7 @@ function History:GetCharacterHistoryStats()
     local stats = {}
     stats.sold = 0
     stats.destroyed = 0
+    stats.disenchanted = 0
     stats.value = 0
     stats.oldestTimestamp = time()
 
@@ -326,6 +327,8 @@ function History:GetCharacterHistoryStats()
             stats.value = stats.value + entry.Value
         elseif entry.Action == Addon.ActionType.DESTROY then
             stats.destroyed = stats.destroyed + 1
+        elseif entry.Action == Addon.ActionType.DISENCHANT then
+            stats.disenchanted = stats.disenchanted + 1
         end
 
         -- Find oldest entry
@@ -334,8 +337,9 @@ function History:GetCharacterHistoryStats()
         end
     end
 
-    stats.count = stats.sold + stats.destroyed
-    return stats.count, stats.value, stats.sold, stats.destroyed, stats.oldestTimestamp
+    stats.count = stats.sold + stats.destroyed + stats.disenchanted
+    -- New values are appended so existing callers keep working.
+    return stats.count, stats.value, stats.sold, stats.destroyed, stats.oldestTimestamp, stats.disenchanted
 end
 
 function Addon:History_Cmd(arg1, arg2, arg3)

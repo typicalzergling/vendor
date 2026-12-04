@@ -202,7 +202,8 @@ function EditRule:OnInitDialog(dialog)
     self.ruleType:AddChips({
         { id=RuleType.KEEP, text="EDITRULE_KEEPRULE_LABEL", tooltip="EDITRULE_KEEPRULE_TEXT" },
         { id=RuleType.SELL, text="EDITRULE_SELLRULE_LABEL", tooltip="EDITRULE_SELLRULE_TEXT" },
-        { id=RuleType.DESTROY, text="EDITRULE_DELETERULE_LABEL", tooltip="EDITRULE_DELETERULE_TEXT" }
+        { id=RuleType.DESTROY, text="EDITRULE_DELETERULE_LABEL", tooltip="EDITRULE_DELETERULE_TEXT" },
+        { id=RuleType.DISENCHANT, text="EDITRULE_DISENCHANTRULE_LABEL", tooltip="EDITRULE_DISENCHANTRULE_TEXT" }
     })
 
     Addon.AttachImplementation(self.ruleStatus, Dialogs.RuleStatus)
@@ -394,6 +395,8 @@ function EditRule:GetRuleType()
         return RuleType.KEEP
     elseif (ruleType[RuleType.DESTROY]) then
         return RuleType.DESTROY
+    elseif (ruleType[RuleType.DISENCHANT]) then
+        return RuleType.DISENCHANT
     end
 
     return RuleType.KEEP

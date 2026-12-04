@@ -107,8 +107,10 @@ function HiddenRuleItem:OnModelChange(model)
         self.ruleType:SetFormattedText(L.SETTINGS_HIDDENRULES_TYPE_FMT, L.RULE_TYPE_SELL_NAME)
     elseif (model.Type == RuleType.KEEP) then
         self.ruleType:SetFormattedText(L.SETTINGS_HIDDENRULES_TYPE_FMT, L.RULE_TYPE_KEEP_NAME)
-    elseif (model.Type == RuleType.Destroy) then
-        self.ruleType:SetFormattedText(L.SETTINGS_HIDDENRULES_TYPE_FMT, L.RULE_TYPE_DESTORY_NAME)
+    elseif (model.Type == RuleType.DESTROY) then
+        self.ruleType:SetFormattedText(L.SETTINGS_HIDDENRULES_TYPE_FMT, L.RULE_TYPE_DELETE_NAME)
+    elseif (model.Type == RuleType.DISENCHANT) then
+        self.ruleType:SetFormattedText(L.SETTINGS_HIDDENRULES_TYPE_FMT, L.RULE_TYPE_DISENCHANT_NAME)
     else
         self.ruleType:Hide()
     end

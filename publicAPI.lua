@@ -36,6 +36,12 @@ Addon:MakePublic(
     L["API_ADDTODESTROY_DOCS"])
     
 Addon:MakePublic(
+    "AddTooltipItemToDisenchantList",
+    function () Addon:AddTooltipItemToDisenchantList() end,
+    L["API_ADDTODISENCHANT_TITLE"],
+    L["API_ADDTODISENCHANT_DOCS"])
+
+Addon:MakePublic(
     "AutoSell",
     function () Addon:AutoSell_Cmd() end,
     L["API_AUTOSELL_TITLE"],

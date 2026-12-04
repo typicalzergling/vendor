@@ -28,6 +28,11 @@ local LIST_INFO  = {
         Name  = "ALWAYS_DESTROY_LIST_NAME",
         Description = "ALWAYS_DESTROY_LIST_TOOLTIP",
         Key = "list:destroy"
+    },
+    [SystemListId.DISENCHANT] = {
+        Name  = "ALWAYS_DISENCHANT_LIST_NAME",
+        Description = "ALWAYS_DISENCHANT_LIST_TOOLTIP",
+        Key = "list:disenchant"
     }
 }
 

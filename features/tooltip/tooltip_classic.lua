@@ -109,6 +109,10 @@ function Addon:AddTooltipItemToDestroyList()
     Tooltip:AddTooltipItemToList(Addon.SystemListId.DESTROY)
 end
 
+function Addon:AddTooltipItemToDisenchantList()
+    Tooltip:AddTooltipItemToList(Addon.SystemListId.DISENCHANT)
+end
+
 -- Hooks for item tooltips
 function Tooltip.OnTooltipSetItem(tooltip, ...)
     -- Insecure hook, so wrap what we call in xpcall to prevent being bad to others.
@@ -201,6 +205,8 @@ function Tooltip:AddItemTooltipLines(tooltip)
             tooltip:AddLine(L["TOOLTIP_ITEM_IN_NEVER_SELL_LIST"])
         elseif blocklist == Addon.ListType.DESTROY then
             tooltip:AddLine(L["TOOLTIP_ITEM_IN_DESTROY_LIST"])
+        elseif blocklist == Addon.ListType.DISENCHANT then
+            tooltip:AddLine(L["TOOLTIP_ITEM_IN_DISENCHANT_LIST"])
         end
 
         -- TODO: For custom lists, need to enumerate and list memberships.
@@ -214,6 +220,8 @@ function Tooltip:AddItemTooltipLines(tooltip)
         tooltip:AddLine(string.format("%s%s%s", RED_FONT_COLOR_CODE, L["TOOLTIP_ITEM_WILL_BE_SOLD"], FONT_COLOR_CODE_CLOSE))
     elseif result == Addon.ActionType.DESTROY then
         tooltip:AddLine(string.format("%s%s%s", RED_FONT_COLOR_CODE, L["TOOLTIP_ITEM_WILL_BE_DELETED"], FONT_COLOR_CODE_CLOSE))    
+    elseif result == Addon.ActionType.DISENCHANT then
+        tooltip:AddLine(string.format("%s%s%s", RED_FONT_COLOR_CODE, L["TOOLTIP_ITEM_WILL_BE_DISENCHANTED"], FONT_COLOR_CODE_CLOSE))
     end
     
     -- Add Advanced Rule information if set and available.
@@ -223,6 +231,8 @@ function Tooltip:AddItemTooltipLines(tooltip)
             tooltip:AddLine(string.format(L["TOOLTIP_RULEMATCH_SELL"], ruleName))
         elseif result == Addon.ActionType.DESTROY then
             tooltip:AddLine(string.format(L["TOOLTIP_RULEMATCH_DESTROY"], ruleName))
+        elseif result == Addon.ActionType.DISENCHANT then
+            tooltip:AddLine(string.format(L["TOOLTIP_RULEMATCH_DISENCHANT"], ruleName))
         else
             tooltip:AddLine(string.format(L["TOOLTIP_RULEMATCH_KEEP"], ruleName))
         end

@@ -7,6 +7,7 @@ local Rules = Addon.Rules;
 local SELL_RULE = Addon.RuleType.SELL;
 local KEEP_RULE = Addon.RuleType.KEEP;
 local DESTROY_RULE = Addon.RuleType.DESTROY;
+local DISENCHANT_RULE = Addon.RuleType.DISENCHANT;
 local _, _, _, INTERFACE_VERSION = GetBuildInfo()
 local SHADOWLANDS_VERSION = 90000;
 
@@ -587,6 +588,25 @@ Rules.SystemRules =
                 return IsSoulbound and IsToy and IsAlreadyKnown and IsUnsellable;
             end,
         Order = 1200,
+    },
+
+    --*****************************************************************************
+    -- Disenchant Rules
+    --*****************************************************************************
+
+    -- Item is in the Disenchant list.
+    {
+        Id = "disenchant.alwaysdisenchant",
+        Type = DISENCHANT_RULE,
+        Supported={ Retail=true, Forever=true, Classic=true, RetailNext=true, ClassicCurrent=true },
+        Name = L["SYSRULE_DISENCHANTLIST"],
+        Description = L["SYSRULE_DISENCHANTLIST_DESC"],
+        ScriptText = "IsInList(\"Disenchant\")",
+        Script = function()
+            return IsInList(DISENCHANT_LIST)
+        end,
+        Locked = true,
+        Order = -1000,
     },
 };
 

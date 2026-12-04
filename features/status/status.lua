@@ -29,6 +29,9 @@ escache.todestroy = 0
 escache.sellitems = {}
 escache.destroyitems = {}
 escache.nextdestroy = ""
+escache.todisenchant = 0
+escache.disenchantitems = {}
+escache.nextdisenchant = ""
 
 -- This is the main bit of information we produce - status on what Vendor is doing.
 -- This method can be spammed all the callers want, because it does not cause any work to happen,
@@ -36,7 +39,7 @@ escache.nextdestroy = ""
 -- Because of this, it is recommended to not call this method directly as with polling but to
 -- instead respond to EVALUATION_STATUS_UPDATED events that signal this will return new data.
 function Addon:GetEvaluationStatus()
-    return escache.count, escache.value, escache.tosell, escache.todestroy, escache.sellitems, escache.destroyitems, escache.nextdestroy
+    return escache.count, escache.value, escache.tosell, escache.todestroy, escache.sellitems, escache.destroyitems, escache.nextdestroy, escache.todisenchant, escache.disenchantitems, escache.nextdisenchant
 end
 
 -- Returns num kept, num sold, and num destroyed for a given item id.
@@ -49,6 +52,7 @@ function Status.GetResultCountsForItemId(id)
     resultCount[0] = 0
     resultCount[1] = 0
     resultCount[2] = 0
+    resultCount[3] = 0
 
     for guid, entry in pairs(resultCache) do
         -- Find entries with the specified item ID
@@ -78,6 +82,9 @@ function Status.GenerateEvaluationStatus()
         local sellitems = {}
         local destroyitems = {}
         local nextdestroy = nil
+        local todisenchant = 0
+        local disenchantitems = {}
+        local nextdisenchant = nil
         for bag=0, Addon:GetNumTotalEquippedBagSlots() do
             for slot=1, Addon:GetContainerNumSlots(bag) do
                 -- If the item has not changed this should be just pulling data from the cache.
@@ -100,6 +107,12 @@ function Status.GenerateEvaluationStatus()
                         table.insert(destroyitems, entry.Item.Link)
                         if not nextdestroy then
                             nextdestroy = entry.Item.Link
+                        end
+                    elseif entry.Result.Action == Addon.ActionType.DISENCHANT then
+                        todisenchant = todisenchant + 1
+                        table.insert(disenchantitems, entry.Item.Link)
+                        if not nextdisenchant then
+                            nextdisenchant = entry.Item.Link
                         end
                     end
                 end
@@ -126,6 +139,9 @@ function Status.GenerateEvaluationStatus()
         escache.sellitems = sellitems
         escache.destroyitems = destroyitems
         escache.nextdestroy = nextdestroy or ""
+        escache.todisenchant = todisenchant
+        escache.disenchantitems = disenchantitems
+        escache.nextdisenchant = nextdisenchant or ""
         debugp("Evaluation Status Updated, elapsed: %ss", tostring(GetTime()-start))
         Addon:RaiseEvent(Addon.Events.EVALUATION_STATUS_UPDATED)
     end

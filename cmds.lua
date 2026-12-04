@@ -12,6 +12,7 @@ function Addon:SetupConsoleCommands()
     self:AddConsoleCommand("api", L.CMD_API_HELP, "PrintAPI_Cmd")
     self:AddConsoleCommand("history", L.CMD_HISTORY_HELP, "History_Cmd")
     self:AddConsoleCommand("destroy", L.CMD_DESTROY_HELP, "Destroy_Cmd")
+    self:AddConsoleCommand("disenchant", L.CMD_DISENCHANT_HELP, "Disenchant_Cmd")
     self:AddConsoleCommand("import", "imports", "Import_Cmd")
 end
 
@@ -131,6 +132,14 @@ function Addon:Destroy_Cmd()
     Addon:Output(Addon.Systems.Chat.MessageType.Destroy, L.CMD_RUNDESTROY);
     local destroy = Addon:GetFeature("Destroy")
     destroy:DestroyItems()
+end
+
+-- Shows/hides the secure Disenchant button. The actual cast must be triggered by clicking it.
+function Addon:Disenchant_Cmd()
+    local disenchant = Addon:GetFeature("Disenchant")
+    if disenchant then
+        disenchant:ToggleButton()
+    end
 end
 
 -- Prints the public API

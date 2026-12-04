@@ -228,6 +228,7 @@ local function getEnvironmentVariables()
     RuleEnvironmentVariables.KEEP_LIST = Addon.ListType.KEEP
     RuleEnvironmentVariables.SELL_LIST = Addon.ListType.SELL
     RuleEnvironmentVariables.DESTROY_LIST = Addon.ListType.DESTROY
+    RuleEnvironmentVariables.DISENCHANT_LIST = Addon.ListType.DISENCHANT
 
     RuleEnvironmentVariables.PlayerName,
     RuleEnvironmentVariables.PlayerRealm = UnitFullName("player");
