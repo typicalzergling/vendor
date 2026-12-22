@@ -6,7 +6,6 @@ local function debugp(...) Addon:Debug("merchantbutton", ...) end
 
 local AUTO_SELL_START = Addon.Events.AUTO_SELL_START
 local AUTO_SELL_COMPLETE = Addon.Events.AUTO_SELL_COMPLETE
-local DESTROY_START = Addon.Events.DESTROY_START
 local DESTROY_COMPLETE = Addon.Events.DESTROY_COMPLETE
 local MAX_SELL = Addon.c_Config_MaxSellItems
 local AUTO_SELL_ITEM = Addon.Events.AUTO_SELL_ITEM
@@ -59,7 +58,6 @@ function MerchantButton:Enable()
 	if self.enabled then
 		Addon:RegisterCallback(AUTO_SELL_START, self, self.OnAutoSellStarted)
 		Addon:RegisterCallback(AUTO_SELL_COMPLETE, self, self.OnAutoSellComplete)
-		Addon:RegisterCallback(DESTROY_START, self, self.OnDestroyStarted)
 		Addon:RegisterCallback(DESTROY_COMPLETE, self, self.OnDestroyComplete)
 		Addon:RegisterCallback(EVALUATION_STATUS_UPDATED, self, self.OnStatusUpdated)
 		Addon:RegisterCallback(ITEMRESULT_REFRESH_TRIGGERED, self, self.OnRefreshTriggered)
@@ -83,7 +81,6 @@ function MerchantButton:Disable()
 	Addon:GetFeature("Status"):DisableUrgentRefresh("merchantbutton")
 	Addon:UnregisterCallback(AUTO_SELL_START, self)
 	Addon:UnregisterCallback(AUTO_SELL_COMPLETE, self)
-	Addon:UnregisterCallback(DESTROY_START, self)
 	Addon:UnregisterCallback(DESTROY_COMPLETE, self)
 	Addon:UnregisterCallback(EVALUATION_STATUS_UPDATED, self)
 	Addon:UnregisterCallback(ITEMRESULT_REFRESH_TRIGGERED, self)
@@ -240,16 +237,15 @@ function MerchantButton:OnAutoSellComplete()
 	self:UpdateSellState()
 end
 
-function MerchantButton:OnDestroyStarted()
-	debugp("Merchant button destroy started")
-	self.isDestroyInProgress = true
-	self:UpdateSellState()
-end
-   
+-- Do not disable buttons on DESTROY_START: it runs inside the Destroy button's OnClick,
+-- and disabling that button there invalidates the hardware event that DeleteCursorItem() needs.
 function MerchantButton:OnDestroyComplete(item)
 	debugp("Merchant button destroy completed: %s", tostring(item))
+	-- After a deletion, stay disabled until OnStatusUpdated reports fresh counts.
+	-- If nothing was destroyed no bag update is coming, so do not wait for one.
+	self.isDestroyInProgress = item ~= nil
 	self:UpdateSellState()
-end   
+end
 
 
 -- Default merchant settings
