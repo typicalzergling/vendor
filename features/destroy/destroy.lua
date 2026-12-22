@@ -26,43 +26,64 @@ end
 -- Since destruction is quite serious we want to make sure any item we are destroying matches a destroy rule immediately prior
 -- to destroying it. This is not as performant as it could be, but lets be real, destruction is a rare thing, so lets err on
 -- the side of safety rather than performance.
-function Destroy:DestroyNextItem()
-    Addon:RaiseEvent(DESTROY_START)
+
+-- Attempts to destroy the first matching item. Returns a status and, on success, the item link.
+-- Statuses: "destroyed", "simulated", "cursor", "failed", "none"
+local function destroyFirstMatch()
+    -- If the cursor is holding anything then we can't pick it up to delete.
+    if GetCursorInfo() then
+        Addon:Output(MessageType.Destroy, "ITEM_DESTROY_CANCELLED_CURSORITEM")
+        return "cursor"
+    end
+
     for bag=0, Addon:GetNumTotalEquippedBagSlots()  do
         for slot=1, Addon:GetContainerNumSlots(bag) do
-
-            -- If the cursor is holding anything then we can't pick it up to delete. Yield and check again next cycle.
-            if GetCursorInfo() then
-                Addon:Output(MessageType.Destroy, "ITEM_DESTROY_CANCELLED_CURSORITEM")
-                return
-            end
 
             -- Refresh and get the data entry for this slot.
             local _, entry =  xpcall(Addon.RefreshBagAndSlot, CallErrorHandler, Addon, bag, slot, true)
             if entry and entry.Result.Action == Addon.ActionType.DESTROY then
                 Addon:Output(MessageType.Destroy,"ITEM_DESTROY_CURRENT", tostring(entry.Item.Link), tostring(entry.Result.Rule))
-                if not Addon.IsDebug or not Addon:GetDebugSetting("simulate") then
-                    Addon:PickupContainerItem(bag, slot)
-                    DeleteCursorItem()
-                    Addon:AddEntryToHistory(entry.Item.Link, Addon.ActionType.DESTROY, entry.Result.Rule, entry.Result.RuleID, entry.Item.Count, 0)
-                else
+                if Addon.IsDebug and Addon:GetDebugSetting("simulate") then
                     Addon:Output(MessageType.Destroy, "Simulating deletion of: %s", tostring(entry.Item.Link))
+                    return "simulated"
                 end
 
-                -- Return now, because Blizzard only allows one deletion per action.
-                Addon:RaiseEvent(DESTROY_COMPLETE, entry.Item.Link)
-                return true
+                -- Only one attempt per hardware event, so every outcome has to return here
+                Addon:PickupContainerItem(bag, slot)
+                if GetCursorInfo() ~= "item" then
+                    -- Pickup failed for some reason
+                    Addon:Output(MessageType.Destroy, "ITEM_DESTROY_FAILED", tostring(entry.Item.Link))
+                    return "failed"
+                end
+
+                DeleteCursorItem()
+                if GetCursorInfo() then
+                    -- Still holding it, so it could not be destroyed
+                    ClearCursor()
+                    Addon:Output(MessageType.Destroy, "ITEM_DESTROY_FAILED", tostring(entry.Item.Link))
+                    return "failed"
+                end
+
+                Addon:AddEntryToHistory(entry.Item.Link, Addon.ActionType.DESTROY, entry.Result.Rule, entry.Result.RuleID, entry.Item.Count, 0)
+                return "destroyed", entry.Item.Link
             end
         end
     end
-    Addon:RaiseEvent(DESTROY_COMPLETE)
-    return false
+    return "none"
+end
+
+-- DESTROY_COMPLETE always follows DESTROY_START, even if the attempt errors.
+-- It carries the item link only if an item was actually destroyed.
+function Destroy:DestroyNextItem()
+    Addon:RaiseEvent(DESTROY_START)
+    local ok, status, link = xpcall(destroyFirstMatch, CallErrorHandler)
+    Addon:RaiseEvent(DESTROY_COMPLETE, link)
+    return ok and status or "error"
 end
 
 -- Wrapper for item destruction
 function Destroy:DestroyItems()
-    if not Destroy:DestroyNextItem() then
-        -- No items were destroyed.
+    if Destroy:DestroyNextItem() == "none" then
         Addon:Output(MessageType.Destroy, "ITEM_DESTROY_NONE_REMAIN")
     end
 end

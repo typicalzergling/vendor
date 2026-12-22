@@ -93,6 +93,7 @@ ITEM_DESTROY_CURRENT = "Destroying %s (%s)",
 ITEM_DESTROY_CANCELLED_CURSORITEM = "Cancelling item destroy due to an item being held.",
 ITEM_DESTROY_STARTED = "Starting destruction of items matching Destroy rules or list...",
 ITEM_DESTROY_MORE_ITEMS = "There are %s more items remaining for destruction.",
+ITEM_DESTROY_FAILED = "Could not destroy %s.",
 ITEM_DESTROY_NONE_REMAIN = "There are no items identified for destruction.",
 
 -- Tooltip
