@@ -140,10 +140,11 @@ local function updateEquipmentSetGUIDs(finalAttempt)
         end
 
         local locations = C_EquipmentSet.GetItemLocations(setId)
-        if not locations or not next(locations) then
+        local hasItems = select(5, C_EquipmentSet.GetEquipmentSetInfo(setId)) ~= 0
+        if not locations or (not next(locations) and hasItems) then
             pending = true
-            locations = locations or {}
         end
+        locations = locations or {}
 
         for _, eLocation in pairs(locations) do
             if eLocation > 1 then
@@ -192,7 +193,11 @@ local function updateEquipmentSetGUIDs(finalAttempt)
     end
 
     if pending and not finalAttempt then
-        debugp("Equipment set data is still loading")
+        debugp("Equipment set data is still loading; applying available data")
+        for guid, sets in pairs(updatedGUIDs) do
+            equipmentSetGUIDs[guid] = sets
+        end
+        Addon:ClearItemResultCache()
         return false
     end
 
